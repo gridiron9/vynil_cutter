@@ -1,0 +1,15 @@
+[package]
+name = "plotview_core"
+version = "0.1.0"
+edition = "2021"
+description = "HPGL parser, atomic chunked serial/file streamer, and C-ABI FFI bridge for plotview"
+
+[lib]
+name = "plotview_core"
+# Build as a static library (.a/.lib) and shared library (.so/.dylib/.dll) for C++ linking,
+# plus an rlib so `cargo test` can run Rust unit and integration tests directly.
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+# Zero external dependencies: uses only Rust's standard library (`std`) for fast,
+# deterministic builds and minimal binary size.

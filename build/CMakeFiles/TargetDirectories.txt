@@ -1,0 +1,6 @@
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/plotview_rust_build.dir
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/plotview.dir
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/edit_cache.dir
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/rebuild_cache.dir
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/plotview_autogen_timestamp_deps.dir
+C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/plotview_autogen.dir

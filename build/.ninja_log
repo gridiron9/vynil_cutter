@@ -1,0 +1,18 @@
+# ninja log v6
+26	2221	8182730304429176	rust_target/release/plotview_core.lib	ba69ed20023baf46
+26	2221	8182730304429176	C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/rust_target/release/plotview_core.lib	ba69ed20023baf46
+2223	3496	8182730323856099	plotview_autogen/timestamp	fb59514b978e6515
+2223	3496	8182730323856099	plotview_autogen/mocs_compilation.cpp	fb59514b978e6515
+2223	3496	8182730323856099	C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/plotview_autogen/timestamp	fb59514b978e6515
+2223	3496	8182730323856099	C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/plotview_autogen/mocs_compilation.cpp	fb59514b978e6515
+3513	9323	8182730324991196	CMakeFiles/plotview.dir/app/main.cpp.obj	3f0405b90fffeff4
+3505	9717	8182730324912678	CMakeFiles/plotview.dir/plotview_autogen/mocs_compilation.cpp.obj	84cd87bd53f704f5
+3534	9848	8182730325223392	CMakeFiles/plotview.dir/app/PlotCanvas.cpp.obj	3ad49e72a4c339a3
+3524	10535	8182730325101137	CMakeFiles/plotview.dir/app/MainWindow.cpp.obj	cfca118eefe7c0c2
+10536	10800	8182730395233929	plotview.exe	17422ad25979c474
+137	518	8182736451770053	plotview_autogen/timestamp	fb59514b978e6515
+137	518	8182736451770053	plotview_autogen/mocs_compilation.cpp	fb59514b978e6515
+137	518	8182736451770053	C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/plotview_autogen/timestamp	fb59514b978e6515
+137	518	8182736451770053	C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/plotview_autogen/mocs_compilation.cpp	fb59514b978e6515
+520	7699	8182736455600698	CMakeFiles/plotview.dir/app/PlotCanvas.cpp.obj	3ad49e72a4c339a3
+62	521	8182736599466991	plotview.exe	17422ad25979c474
