@@ -5,12 +5,14 @@
  * @file PlotCanvas.h
  * @brief Custom `QPainter` widget rendering HPGL cut paths and travel moves on a
  *        light paper-style (`#F8FAFC`) canvas with adaptive `1-2-5 x 10^n` millimeter
- *        grid lines, top/left millimeter rulers (`#E2E8F0`), start/end markers, and
- *        an offscreen HiDPI `QPixmap` cache for smooth 60+ FPS panning and zooming.
+ *        grid lines, top/left millimeter rulers (`#E2E8F0`), and 60+ FPS offscreen
+ *        HiDPI `QPixmap` caching (instant affine transform during active pan/zoom,
+ *        followed by crisp vector re-rasterization once interaction settles).
  */
 
 #include <QPixmap>
 #include <QPointF>
+#include <QTimer>
 #include <QWidget>
 #include "plotview_ffi.h"
 
@@ -39,9 +41,14 @@ protected:
     void wheelEvent(QWheelEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+
+private slots:
+    /** Re-rasterizes crisp vectors once wheel-zoom scrolling settles. */
+    void onZoomSettleTimeout();
 
 private:
-    /** Marks the offscreen HiDPI pixmap dirty and schedules a widget repaint. */
+    /** Marks the offscreen HiDPI pixmap dirty and schedules a crisp vector repaint. */
     void invalidateCache();
 
     /** Rasterizes the light paper, adaptive grid, travel moves, and cut strokes into `m_cachePixmap`. */
@@ -65,10 +72,16 @@ private:
     QPointF m_panOffsetPx{60.0, 420.0};
     QPoint m_lastMousePos;
     QPointF m_cursorScreenPos{-1.0, -1.0};
+    bool m_isPanning = false;
 
-    // Offscreen HiDPI backing buffer preventing redundant per-frame vector rasterization.
+    // Offscreen HiDPI backing buffer + transform snapshot when `m_cachePixmap` was rasterized.
+    // During active pan/zoom, `paintEvent` transforms `m_cachePixmap` in < 1 ms instead of
+    // re-rasterizing 50,000+ segments on every mouse/wheel event.
     QPixmap m_cachePixmap;
+    double m_cachedScalePxPerMm = 4.0;
+    QPointF m_cachedPanOffsetPx{60.0, 420.0};
     bool m_cacheDirty = true;
+    QTimer m_zoomSettleTimer;
 };
 
 #endif // PLOTCANVAS_H

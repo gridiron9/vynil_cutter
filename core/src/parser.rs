@@ -64,7 +64,7 @@ pub struct PlotJob {
 /// Error returned when [`parse_hpgl`] encounters malformed commands or invalid coordinates.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ParseError {
-    /// Exact 0-based byte index in the input buffer where parsing failed.
+    /// Exact 0-based byte index in the input buffer where the offending command or token begins.
     pub offset: usize,
     /// Human-readable description of the syntax error.
     pub message: String,
@@ -77,6 +77,13 @@ impl fmt::Display for ParseError {
 }
 
 impl std::error::Error for ParseError {}
+
+/// A parsed numeric parameter paired with its exact 0-based starting byte offset in the input.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ParsedNumber {
+    value: f64,
+    offset: usize,
+}
 
 /// Parses an HPGL byte slice into a [`PlotJob`].
 ///
@@ -152,8 +159,8 @@ pub fn parse_hpgl(input: &[u8]) -> Result<PlotJob, ParseError> {
             b"SP" => {
                 flush_polyline(&mut active_polyline, &mut cut_paths);
                 let nums = parse_number_list(param_bytes, param_start)?;
-                if let Some(&pen_val) = nums.first() {
-                    active_pen = pen_val.round() as i32;
+                if let Some(&pen_param) = nums.first() {
+                    active_pen = pen_param.value.round() as i32;
                 }
             }
             b"PU" => {
@@ -265,39 +272,59 @@ fn flush_polyline(active: &mut Option<PolylineMm>, cut_paths: &mut Vec<PolylineM
     }
 }
 
-/// Returns `true` if `c` separates numeric parameters in an HPGL argument list.
-fn is_hpgl_param_separator(c: char) -> bool {
-    c == ',' || c.is_ascii_whitespace()
+/// Returns `true` if `b` separates numeric parameters in an HPGL argument list.
+fn is_hpgl_separator_byte(b: u8) -> bool {
+    b == b',' || b.is_ascii_whitespace()
 }
 
-/// Parses comma- or whitespace-separated numeric parameters into `f64` values.
-fn parse_number_list(bytes: &[u8], base_offset: usize) -> Result<Vec<f64>, ParseError> {
-    let text = match std::str::from_utf8(bytes) {
-        Ok(s) => s,
-        Err(_) => {
-            return Err(ParseError {
-                offset: base_offset,
-                message: "non-UTF-8 characters in HPGL parameter list".to_string(),
-            });
-        }
-    };
-
+/// Parses comma- or whitespace-separated numeric parameters into [`ParsedNumber`] entries,
+/// recording each token's exact 0-based byte offset in the input stream.
+fn parse_number_list(bytes: &[u8], base_offset: usize) -> Result<Vec<ParsedNumber>, ParseError> {
     let mut values = Vec::new();
-    for token in text.split(is_hpgl_param_separator) {
-        if token.is_empty() {
-            continue;
+    let mut i = 0;
+    let len = bytes.len();
+
+    while i < len {
+        while i < len && is_hpgl_separator_byte(bytes[i]) {
+            i += 1;
         }
-        let val = match token.parse::<f64>() {
-            Ok(v) => v,
+        if i >= len {
+            break;
+        }
+
+        let token_start = i;
+        while i < len && !is_hpgl_separator_byte(bytes[i]) {
+            i += 1;
+        }
+        let token_bytes = &bytes[token_start..i];
+        let token_offset = base_offset + token_start;
+
+        let token_str = match std::str::from_utf8(token_bytes) {
+            Ok(s) => s,
             Err(_) => {
                 return Err(ParseError {
-                    offset: base_offset,
-                    message: format!("invalid numeric parameter '{}'", token),
+                    offset: token_offset,
+                    message: "non-UTF-8 characters in HPGL parameter list".to_string(),
                 });
             }
         };
-        values.push(val);
+
+        let val = match token_str.parse::<f64>() {
+            Ok(v) => v,
+            Err(_) => {
+                return Err(ParseError {
+                    offset: token_offset,
+                    message: format!("invalid numeric parameter '{}'", token_str),
+                });
+            }
+        };
+
+        values.push(ParsedNumber {
+            value: val,
+            offset: token_offset,
+        });
     }
+
     Ok(values)
 }
 
@@ -305,7 +332,7 @@ fn parse_number_list(bytes: &[u8], base_offset: usize) -> Result<Vec<f64>, Parse
 /// and recording either cut vertices or travel segments.
 #[allow(clippy::too_many_arguments)]
 fn apply_coordinate_pairs(
-    nums: &[f64],
+    nums: &[ParsedNumber],
     base_offset: usize,
     relative: bool,
     pen_down: bool,
@@ -315,8 +342,9 @@ fn apply_coordinate_pairs(
     travel_moves: &mut Vec<SegmentMm>,
 ) -> Result<(), ParseError> {
     if nums.len() % 2 != 0 {
+        let dangling_offset = nums.last().map_or(base_offset, |n| n.offset);
         return Err(ParseError {
-            offset: base_offset,
+            offset: dangling_offset,
             message: format!(
                 "odd number of coordinate values ({}): expected X,Y pairs",
                 nums.len()
@@ -325,8 +353,8 @@ fn apply_coordinate_pairs(
     }
 
     for pair in nums.chunks_exact(2) {
-        let raw_x_mm = pair[0] / HPGL_UNITS_PER_MM;
-        let raw_y_mm = pair[1] / HPGL_UNITS_PER_MM;
+        let raw_x_mm = pair[0].value / HPGL_UNITS_PER_MM;
+        let raw_y_mm = pair[1].value / HPGL_UNITS_PER_MM;
 
         let next_pos = if relative {
             PointMm {
@@ -410,22 +438,30 @@ mod tests {
 
     #[test]
     fn parses_square_and_bounding_box() {
-        let hpgl = b"IN;SP1;PU400,400;PD1200,400,1200,1200,400,1200,400,400;PU0,0;";
+        let hpgl = b"IN;SP1;PU0,0;PD4000,0,4000,4000,0,4000,0,0;PU;";
         let job = parse_hpgl(hpgl).expect("valid HPGL should parse");
 
         assert_eq!(job.cut_paths.len(), 1);
         assert_eq!(job.cut_paths[0].pen, 1);
         assert_eq!(job.cut_paths[0].points.len(), 5);
-        assert_eq!(job.travel_moves.len(), 2);
+        assert_eq!(job.travel_moves.len(), 0);
         assert!(job.bounding_box.has_cuts);
-        assert!((job.bounding_box.width - 20.0).abs() < 1e-9);
-        assert!((job.bounding_box.height - 20.0).abs() < 1e-9);
+        assert!((job.bounding_box.width - 100.0).abs() < 1e-9);
+        assert!((job.bounding_box.height - 100.0).abs() < 1e-9);
     }
 
     #[test]
     fn reports_exact_error_offset_on_bad_command() {
-        let hpgl = b"IN;SP1;ZZ100,200;";
+        let hpgl = b"IN;SP1;PD0,0;ZZ12;";
         let err = parse_hpgl(hpgl).expect_err("ZZ should fail");
-        assert_eq!(err.offset, 7);
+        assert_eq!(err.offset, 13);
+    }
+
+    #[test]
+    fn reports_exact_error_offset_on_dangling_odd_coordinate() {
+        let hpgl = b"IN;SP1;PU0,0;PD4000,0,4000;ZZ12;";
+        let err = parse_hpgl(hpgl).expect_err("odd coordinate count should fail");
+        // Byte 22 is the start of the dangling 3rd coordinate `4000`.
+        assert_eq!(err.offset, 22);
     }
 }

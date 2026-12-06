@@ -1,46 +1,37 @@
 #!/usr/bin/env python3
-"""Generates samples/big.plt containing >50,000 pen-down cut segments."""
+"""Deterministic generator for `samples/big.plt` (500 circles x 105 segments = 52,500 cut segments)."""
 
 import math
-import os
+from pathlib import Path
 
 
-def generate_big_plt(output_path: str, cols: int = 25, rows: int = 20, sides: int = 105) -> int:
-    # 25 * 20 = 500 circles * 105 segments each = 52,500 pen-down segments
-    spacing_units = 440   # 11 mm pitch
-    radius_units = 170    # 4.25 mm radius
-    margin_units = 240    # 6 mm margin
-
-    lines = ["IN;SP1;"]
-    total_segments = 0
+def generate_big_plt(output_path: Path, cols: int = 25, rows: int = 20, segments_per_circle: int = 105) -> None:
+    # 40 HPGL units = 1 mm -> radius 4.0 mm (160 units), spacing 10.0 mm (400 units)
+    radius_units = 160.0
+    step_units = 400.0
+    lines = ["IN;", "SP1;"]
 
     for r in range(rows):
-        cy = margin_units + r * spacing_units
+        cy = (r + 1) * step_units
         for c in range(cols):
-            cx = margin_units + c * spacing_units
-            sx = cx + radius_units
-            sy = cy
-            lines.append(f"PU{sx},{sy};")
-
+            cx = (c + 1) * step_units
             pts = []
-            for s in range(1, sides + 1):
-                theta = (2.0 * math.pi * s) / sides
-                px = int(round(cx + radius_units * math.cos(theta)))
-                py = int(round(cy + radius_units * math.sin(theta)))
-                pts.append(f"{px},{py}")
-                total_segments += 1
+            for k in range(segments_per_circle + 1):
+                theta = (2.0 * math.pi * k) / segments_per_circle
+                x = int(round(cx + radius_units * math.cos(theta)))
+                y = int(round(cy + radius_units * math.sin(theta)))
+                pts.append((x, y))
 
-            lines.append("PD" + ",".join(pts) + ";")
+            start_x, start_y = pts[0]
+            lines.append(f"PU{start_x},{start_y};")
+            coords = ",".join(f"{x},{y}" for x, y in pts[1:])
+            lines.append(f"PD{coords};")
 
     lines.append("PU0,0;")
-    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(lines) + "\n")
-
-    return total_segments
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "big.plt")
-    segs = generate_big_plt(out)
-    print(f"Wrote {out} with {segs:,} pen-down segments.")
+    out = Path(__file__).resolve().parent / "big.plt"
+    generate_big_plt(out)
+    print(f"Generated {out} ({out.stat().st_size} bytes)")

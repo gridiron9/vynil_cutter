@@ -63,8 +63,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-v6xnuw"
-      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-v6xnuw"
+      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-6bzfdc"
+      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-6bzfdc"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -74,11 +74,11 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-v6xnuw'
+        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-6bzfdc'
         
-        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_981fa
-        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_981fa.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_981fa.dir\\ /FS -c "C:\\Program Files\\mingw64\\share\\cmake-4.0\\Modules\\CMakeCXXCompilerABI.cpp"
-        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_981fa.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_981fa.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_981fa.exe /implib:cmTC_981fa.lib /pdb:cmTC_981fa.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_cf2f1
+        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_cf2f1.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_cf2f1.dir\\ /FS -c "C:\\Program Files\\mingw64\\share\\cmake-4.0\\Modules\\CMakeCXXCompilerABI.cpp"
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_cf2f1.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_cf2f1.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_cf2f1.exe /implib:cmTC_cf2f1.lib /pdb:cmTC_cf2f1.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
   -
@@ -124,8 +124,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-7mw1wx"
-      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-7mw1wx"
+      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-txur83"
+      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-txur83"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -135,13 +135,13 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-7mw1wx'
+        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-txur83'
         
-        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_71de5
-        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DCMAKE_HAVE_LIBC_PTHREAD  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_71de5.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_71de5.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7mw1wx\\src.cxx"
-        FAILED: CMakeFiles/cmTC_71de5.dir/src.cxx.obj 
-        C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DCMAKE_HAVE_LIBC_PTHREAD  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_71de5.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_71de5.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7mw1wx\\src.cxx"
-        C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-7mw1wx\\src.cxx(1): fatal error C1083: Cannot open include file: 'pthread.h': No such file or directory
+        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_e4b80
+        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DCMAKE_HAVE_LIBC_PTHREAD  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_e4b80.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_e4b80.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-txur83\\src.cxx"
+        FAILED: CMakeFiles/cmTC_e4b80.dir/src.cxx.obj 
+        C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DCMAKE_HAVE_LIBC_PTHREAD  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_e4b80.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_e4b80.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-txur83\\src.cxx"
+        C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-txur83\\src.cxx(1): fatal error C1083: Cannot open include file: 'pthread.h': No such file or directory
         ninja: build stopped: subcommand failed.
         
       exitCode: 1
@@ -159,8 +159,8 @@ events:
     checks:
       - "Looking for pthread_create in pthreads"
     directories:
-      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-l8lkom"
-      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-l8lkom"
+      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-ltql4x"
+      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-ltql4x"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -170,14 +170,14 @@ events:
       variable: "CMAKE_HAVE_PTHREADS_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-l8lkom'
+        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-ltql4x'
         
-        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_c3d1c
-        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc -DCHECK_FUNCTION_EXISTS=pthread_create /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_c3d1c.dir\\CheckFunctionExists.cxx.obj /FdCMakeFiles\\cmTC_c3d1c.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-l8lkom\\CheckFunctionExists.cxx"
-        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_c3d1c.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_c3d1c.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_c3d1c.exe /implib:cmTC_c3d1c.lib /pdb:cmTC_c3d1c.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthreads.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
-        FAILED: cmTC_c3d1c.exe 
-        C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_c3d1c.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_c3d1c.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_c3d1c.exe /implib:cmTC_c3d1c.lib /pdb:cmTC_c3d1c.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthreads.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
-        LINK Pass 1: command "C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_c3d1c.dir\\CheckFunctionExists.cxx.obj /out:cmTC_c3d1c.exe /implib:cmTC_c3d1c.lib /pdb:cmTC_c3d1c.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTFILE:CMakeFiles\\cmTC_c3d1c.dir/intermediate.manifest CMakeFiles\\cmTC_c3d1c.dir/manifest.res" failed (exit code 1104) with the following output:
+        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_af4e8
+        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc -DCHECK_FUNCTION_EXISTS=pthread_create /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_af4e8.dir\\CheckFunctionExists.cxx.obj /FdCMakeFiles\\cmTC_af4e8.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ltql4x\\CheckFunctionExists.cxx"
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_af4e8.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_af4e8.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_af4e8.exe /implib:cmTC_af4e8.lib /pdb:cmTC_af4e8.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthreads.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        FAILED: cmTC_af4e8.exe 
+        C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_af4e8.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_af4e8.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_af4e8.exe /implib:cmTC_af4e8.lib /pdb:cmTC_af4e8.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthreads.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        LINK Pass 1: command "C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_af4e8.dir\\CheckFunctionExists.cxx.obj /out:cmTC_af4e8.exe /implib:cmTC_af4e8.lib /pdb:cmTC_af4e8.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTFILE:CMakeFiles\\cmTC_af4e8.dir/intermediate.manifest CMakeFiles\\cmTC_af4e8.dir/manifest.res" failed (exit code 1104) with the following output:
         LINK : fatal error LNK1104: cannot open file 'pthreads.lib'\x0d
         ninja: build stopped: subcommand failed.
         
@@ -196,8 +196,8 @@ events:
     checks:
       - "Looking for pthread_create in pthread"
     directories:
-      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-x6s4h4"
-      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-x6s4h4"
+      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-vy6uq2"
+      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-vy6uq2"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -207,14 +207,14 @@ events:
       variable: "CMAKE_HAVE_PTHREAD_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-x6s4h4'
+        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-vy6uq2'
         
-        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_772f5
-        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc -DCHECK_FUNCTION_EXISTS=pthread_create /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_772f5.dir\\CheckFunctionExists.cxx.obj /FdCMakeFiles\\cmTC_772f5.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-x6s4h4\\CheckFunctionExists.cxx"
-        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_772f5.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_772f5.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_772f5.exe /implib:cmTC_772f5.lib /pdb:cmTC_772f5.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthread.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
-        FAILED: cmTC_772f5.exe 
-        C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_772f5.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_772f5.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_772f5.exe /implib:cmTC_772f5.lib /pdb:cmTC_772f5.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthread.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
-        LINK Pass 1: command "C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_772f5.dir\\CheckFunctionExists.cxx.obj /out:cmTC_772f5.exe /implib:cmTC_772f5.lib /pdb:cmTC_772f5.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTFILE:CMakeFiles\\cmTC_772f5.dir/intermediate.manifest CMakeFiles\\cmTC_772f5.dir/manifest.res" failed (exit code 1104) with the following output:
+        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_73a1e
+        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /EHsc -DCHECK_FUNCTION_EXISTS=pthread_create /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_73a1e.dir\\CheckFunctionExists.cxx.obj /FdCMakeFiles\\cmTC_73a1e.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-vy6uq2\\CheckFunctionExists.cxx"
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_73a1e.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_73a1e.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_73a1e.exe /implib:cmTC_73a1e.lib /pdb:cmTC_73a1e.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthread.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        FAILED: cmTC_73a1e.exe 
+        C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_73a1e.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_73a1e.dir\\CheckFunctionExists.cxx.obj  /out:cmTC_73a1e.exe /implib:cmTC_73a1e.lib /pdb:cmTC_73a1e.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  pthread.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        LINK Pass 1: command "C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_73a1e.dir\\CheckFunctionExists.cxx.obj /out:cmTC_73a1e.exe /implib:cmTC_73a1e.lib /pdb:cmTC_73a1e.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTFILE:CMakeFiles\\cmTC_73a1e.dir/intermediate.manifest CMakeFiles\\cmTC_73a1e.dir/manifest.res" failed (exit code 1104) with the following output:
         LINK : fatal error LNK1104: cannot open file 'pthread.lib'\x0d
         ninja: build stopped: subcommand failed.
         
@@ -238,8 +238,8 @@ events:
     checks:
       - "Performing Test HAVE_STDATOMIC"
     directories:
-      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-dbgcee"
-      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-dbgcee"
+      source: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-a0uiyj"
+      binary: "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-a0uiyj"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -249,11 +249,11 @@ events:
       variable: "HAVE_STDATOMIC"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-dbgcee'
+        Change Dir: 'C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/CMakeFiles/CMakeScratch/TryCompile-a0uiyj'
         
-        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_6ccb9
-        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DHAVE_STDATOMIC  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_6ccb9.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_6ccb9.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-dbgcee\\src.cxx"
-        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_6ccb9.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_6ccb9.dir\\src.cxx.obj  /out:cmTC_6ccb9.exe /implib:cmTC_6ccb9.lib /pdb:cmTC_6ccb9.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): C:/PROGRA~1/mingw64/bin/ninja.exe -v cmTC_3f168
+        [1/2] C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DHAVE_STDATOMIC  /DWIN32 /D_WINDOWS /EHsc  /Zi /Ob0 /Od /RTC1 -std:c++17 -MDd /showIncludes /FoCMakeFiles\\cmTC_3f168.dir\\src.cxx.obj /FdCMakeFiles\\cmTC_3f168.dir\\ /FS -c "C:\\Users\\Nijat Dashdemirov\\Desktop\\plotview\\plotview\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a0uiyj\\src.cxx"
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\mingw64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1929 --intdir=CMakeFiles\\cmTC_3f168.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100190~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~2\\MIB055~1\\2019\\COMMUN~1\\VC\\Tools\\MSVC\\1429~1.301\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_3f168.dir\\src.cxx.obj  /out:cmTC_3f168.exe /implib:cmTC_3f168.lib /pdb:cmTC_3f168.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
 ...

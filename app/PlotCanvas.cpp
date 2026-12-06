@@ -1,8 +1,8 @@
 /**
  * @file PlotCanvas.cpp
  * @brief Light paper-style (`#F8FAFC`) HPGL canvas with adaptive `1-2-5 x 10^n` mm grid,
- *        dynamic millimeter rulers (`#E2E8F0`), dashed amber travel moves, and offscreen
- *        HiDPI `QPixmap` caching.
+ *        dynamic millimeter rulers (`#E2E8F0`), dashed amber travel moves, and 60+ FPS
+ *        offscreen HiDPI `QPixmap` caching (instant affine transform during active pan/zoom).
  */
 
 #include "PlotCanvas.h"
@@ -19,11 +19,20 @@ PlotCanvas::PlotCanvas(QWidget* parent)
     setMinimumSize(520, 380);
     setMouseTracking(true);
     setAutoFillBackground(false);
+
+    // Single-shot timer used to re-rasterize crisp vector paths once wheel-zoom stops.
+    m_zoomSettleTimer.setSingleShot(true);
+    m_zoomSettleTimer.setInterval(110);
+    connect(&m_zoomSettleTimer, &QTimer::timeout, this, &PlotCanvas::onZoomSettleTimeout);
 }
 
 void PlotCanvas::invalidateCache() {
     m_cacheDirty = true;
     update();
+}
+
+void PlotCanvas::onZoomSettleTimeout() {
+    invalidateCache();
 }
 
 void PlotCanvas::setJob(const FfiPlotJob* job) {
@@ -39,6 +48,7 @@ void PlotCanvas::setShowTravelMoves(bool show) {
 }
 
 void PlotCanvas::zoomToFit() {
+    m_zoomSettleTimer.stop();
     const double plotLeft = kRulerThicknessPx;
     const double plotTop = kRulerThicknessPx;
     const double plotW = std::max(1.0, static_cast<double>(width()) - plotLeft);
@@ -137,7 +147,7 @@ void PlotCanvas::rebuildCache() {
     }
 
     // Paint the light paper surface, adaptive grid, travel moves, and cut strokes
-    // into the offscreen HiDPI QPixmap once per view/job change.
+    // into the offscreen HiDPI QPixmap.
     QPainter painter(&m_cachePixmap);
     painter.setRenderHint(QPainter::Antialiasing, true);
 
@@ -197,6 +207,8 @@ void PlotCanvas::rebuildCache() {
             Qt::AlignCenter,
             "Open an HPGL (.plt) file to preview cut paths"
         );
+        m_cachedScalePxPerMm = m_scalePxPerMm;
+        m_cachedPanOffsetPx = m_panOffsetPx;
         m_cacheDirty = false;
         return;
     }
@@ -238,15 +250,10 @@ void PlotCanvas::rebuildCache() {
             screenPoly.append(mmToScreen(pt.x, pt.y));
         }
         painter.drawPolyline(screenPoly);
-
-        // // Draw subtle start-point dot for small/medium stroke counts so cut entry points are visible.
-        // if (cutCount <= 2000) {
-        //     painter.setBrush(penColor);
-        //     painter.setPen(Qt::NoPen);
-        //     painter.drawEllipse(screenPoly.first(), 2.6, 2.6);
-        // }
     }
 
+    m_cachedScalePxPerMm = m_scalePxPerMm;
+    m_cachedPanOffsetPx = m_panOffsetPx;
     m_cacheDirty = false;
 }
 
@@ -322,16 +329,32 @@ void PlotCanvas::drawRulers(QPainter& painter, double gridStepMm) const {
 }
 
 void PlotCanvas::paintEvent(QPaintEvent* /*event*/) {
-    // Only re-rasterize vectors when zoom, pan, size, visibility, or loaded job changed.
+    // Only re-rasterize vectors when explicitly invalidated (job change, fit, resize,
+    // visibility toggle, or after pan/zoom interaction settles).
     if (m_cacheDirty || m_cachePixmap.isNull()) {
         rebuildCache();
     }
 
-    // 1. Blit the pre-rendered offscreen HiDPI paper & vector pixmap in < 1 ms.
     QPainter painter(this);
-    painter.drawPixmap(0, 0, m_cachePixmap);
 
-    // 2. Overlay the crisp top/left millimeter rulers and cursor ticks on top.
+    // Fill background paper first so edges revealed during live drag-panning stay clean.
+    painter.fillRect(rect(), QColor("#F8FAFC"));
+
+    // Compute affine mapping from the cached pixmap's transform to the current transform.
+    // During active pan/zoom, this blits the pre-rendered pixmap in < 1 ms (60+ FPS).
+    const double safeCachedScale = std::max(1e-9, m_cachedScalePxPerMm);
+    const double ratio = m_scalePxPerMm / safeCachedScale;
+    const double dx = m_panOffsetPx.x() - ratio * m_cachedPanOffsetPx.x();
+    const double dy = m_panOffsetPx.y() - ratio * m_cachedPanOffsetPx.y();
+
+    painter.save();
+    painter.translate(dx, dy);
+    painter.scale(ratio, ratio);
+    painter.setRenderHint(QPainter::SmoothPixmapTransform, std::abs(ratio - 1.0) > 1e-4);
+    painter.drawPixmap(0, 0, m_cachePixmap);
+    painter.restore();
+
+    // Overlay the crisp top/left millimeter rulers and cursor ticks at 1:1 screen scale.
     drawRulers(painter, computeGridStepMm());
 }
 
@@ -345,11 +368,18 @@ void PlotCanvas::wheelEvent(QWheelEvent* event) {
     const QPointF cursor = event->position();
     m_panOffsetPx = cursor + (m_panOffsetPx - cursor) * factor;
     m_scalePxPerMm *= factor;
-    invalidateCache();
+
+    // Blit transformed cache immediately at 60+ FPS, then re-rasterize crisp vectors
+    // 110 ms after wheel scrolling pauses.
+    update();
+    m_zoomSettleTimer.start();
 }
 
 void PlotCanvas::mousePressEvent(QMouseEvent* event) {
-    m_lastMousePos = event->pos();
+    if (event->button() == Qt::LeftButton) {
+        m_lastMousePos = event->pos();
+        m_isPanning = true;
+    }
 }
 
 void PlotCanvas::mouseMoveEvent(QMouseEvent* event) {
@@ -357,13 +387,19 @@ void PlotCanvas::mouseMoveEvent(QMouseEvent* event) {
     const QPointF mmPos = screenToMm(m_cursorScreenPos);
     emit cursorMovedMm(mmPos.x(), mmPos.y());
 
-    if (event->buttons() & Qt::LeftButton) {
+    if (m_isPanning && (event->buttons() & Qt::LeftButton)) {
         const QPoint delta = event->pos() - m_lastMousePos;
         m_panOffsetPx += QPointF(delta.x(), delta.y());
         m_lastMousePos = event->pos();
+    }
+
+    // Repaint at 60+ FPS using the transformed cached pixmap; crisp vector rebuild runs on release.
+    update();
+}
+
+void PlotCanvas::mouseReleaseEvent(QMouseEvent* event) {
+    if (event->button() == Qt::LeftButton && m_isPanning) {
+        m_isPanning = false;
         invalidateCache();
-    } else {
-        // Repaint ruler cursor tick indicator without invalidating the offscreen vector cache.
-        update();
     }
 }

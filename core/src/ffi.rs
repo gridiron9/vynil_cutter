@@ -186,9 +186,6 @@ pub unsafe extern "C" fn plotview_parse(data: *const u8, len: usize) -> PlotPars
         error_message: [0; 256],
     };
 
-    // Build a borrowed `&[u8]` slice pointing directly at C++'s buffer without copying.
-    // `len == 0` is checked first because C++ containers can return `nullptr` when empty,
-    // whereas `slice::from_raw_parts` requires a non-null pointer even for `len == 0`.
     let input: &[u8] = if len == 0 {
         &[]
     } else if data.is_null() {
@@ -203,7 +200,6 @@ pub unsafe extern "C" fn plotview_parse(data: *const u8, len: usize) -> PlotPars
             let cut_paths_c = convert_cut_paths(&job.cut_paths);
             let travel_moves_c = convert_travel_moves(&job.travel_moves);
 
-            // Allocate on the Rust heap (`Box::new`) and release ownership to C++ (`Box::into_raw`).
             let boxed = Box::new(FfiPlotJob {
                 inner: job,
                 cut_paths_c,
@@ -229,7 +225,6 @@ pub unsafe extern "C" fn plotview_parse(data: *const u8, len: usize) -> PlotPars
 pub unsafe extern "C" fn plotview_job_free(job: *mut FfiPlotJob) {
     if !job.is_null() {
         unsafe {
-            // Reclaim ownership via `Box::from_raw` and immediately run Rust destructors.
             drop(Box::from_raw(job));
         }
     }
@@ -240,9 +235,6 @@ pub unsafe extern "C" fn plotview_job_free(job: *mut FfiPlotJob) {
 // ============================================================================
 
 /// Returns the number of blade-down cut polylines in `job` (or `0` if `job` is `null`).
-///
-/// # Safety
-/// `job` must be `null` or a valid, live pointer from [`plotview_parse`].
 #[no_mangle]
 pub unsafe extern "C" fn plotview_job_cut_path_count(job: *const FfiPlotJob) -> usize {
     if job.is_null() {
@@ -252,9 +244,6 @@ pub unsafe extern "C" fn plotview_job_cut_path_count(job: *const FfiPlotJob) -> 
 }
 
 /// Returns a zero-copy [`PlotPolylineView`] for the cut polyline at `index`.
-///
-/// # Safety
-/// `job` must be `null` or a valid, live pointer from [`plotview_parse`].
 #[no_mangle]
 pub unsafe extern "C" fn plotview_job_cut_path(
     job: *const FfiPlotJob,
@@ -284,9 +273,6 @@ pub unsafe extern "C" fn plotview_job_cut_path(
 }
 
 /// Returns the number of blade-up travel segments in `job` (or `0` if `job` is `null`).
-///
-/// # Safety
-/// `job` must be `null` or a valid, live pointer from [`plotview_parse`].
 #[no_mangle]
 pub unsafe extern "C" fn plotview_job_travel_count(job: *const FfiPlotJob) -> usize {
     if job.is_null() {
@@ -296,9 +282,6 @@ pub unsafe extern "C" fn plotview_job_travel_count(job: *const FfiPlotJob) -> us
 }
 
 /// Returns a direct pointer to the contiguous array of [`PlotSegmentMm`] travel moves.
-///
-/// # Safety
-/// `job` must be `null` or a valid, live pointer from [`plotview_parse`].
 #[no_mangle]
 pub unsafe extern "C" fn plotview_job_travel_moves(
     job: *const FfiPlotJob,
@@ -315,9 +298,6 @@ pub unsafe extern "C" fn plotview_job_travel_moves(
 }
 
 /// Returns a copy of the job's axis-aligned [`PlotBoundingBoxMm`] in millimeters.
-///
-/// # Safety
-/// `job` must be `null` or a valid, live pointer from [`plotview_parse`].
 #[no_mangle]
 pub unsafe extern "C" fn plotview_job_bounding_box(job: *const FfiPlotJob) -> PlotBoundingBoxMm {
     if job.is_null() {
@@ -342,16 +322,6 @@ pub unsafe extern "C" fn plotview_job_bounding_box(job: *const FfiPlotJob) -> Pl
 /// Streams `job` to `output_path` in command-aligned `<= 256`-byte packets, invoking
 /// C++ callbacks after each packet for progress updates and before each packet for
 /// cooperative cancellation.
-///
-/// # Return Codes
-/// - `0`: Completed all chunks successfully (`SendOutcome::Completed`).
-/// - `1`: Cancelled mid-stream by `is_cancelled` (`SendOutcome::Cancelled`; `PU;` sent).
-/// - `-1`: Error (details written into `error_buf`).
-///
-/// # Safety
-/// - `job` must remain valid until this function returns.
-/// - `output_path` must be a valid null-terminated C string.
-/// - Callbacks and `user_data` must be safe to call from the worker thread.
 #[no_mangle]
 pub unsafe extern "C" fn plotview_send_to_file(
     job: *const FfiPlotJob,
@@ -392,8 +362,6 @@ pub unsafe extern "C" fn plotview_send_to_file(
     let job_ref = unsafe { &(*job).inner };
     let delay = Duration::from_millis(chunk_delay_ms as u64);
 
-    // Bundle the C callback pointers and `user_data` into `FfiCallbackContext` and pass
-    // normal named functions (`forward_progress_to_c`, `poll_cancel_from_c`) into `send_job`.
     let mut callback_ctx = FfiCallbackContext {
         on_progress,
         is_cancelled,
@@ -419,8 +387,6 @@ pub unsafe extern "C" fn plotview_send_to_file(
     }
 }
 
-/// Helper function that validates a raw C `error_buf` pointer and writes a null-terminated
-/// error message into it.
 fn write_error_to_c_buffer(error_buf: *mut c_char, error_buf_len: usize, msg: &str) {
     if !error_buf.is_null() && error_buf_len > 0 {
         let slice = unsafe { slice::from_raw_parts_mut(error_buf, error_buf_len) };
@@ -428,7 +394,6 @@ fn write_error_to_c_buffer(error_buf: *mut c_char, error_buf_len: usize, msg: &s
     }
 }
 
-/// Copies up to `buf.len() - 1` bytes of `msg` into `buf` and always writes a trailing ` `.
 fn write_c_error(buf: &mut [c_char], msg: &str) {
     if buf.is_empty() {
         return;

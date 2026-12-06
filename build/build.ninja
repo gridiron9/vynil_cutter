@@ -109,7 +109,7 @@ build plotview.exe: CXX_EXECUTABLE_LINKER__plotview_Release CMakeFiles\plotview.
   LINK_FLAGS = /machine:x64 /INCREMENTAL:NO /subsystem:console
   LINK_LIBRARIES = C:\Qt\6.8.3\msvc2022_64\lib\Qt6Widgets.lib  C:\Qt\6.8.3\msvc2022_64\lib\Qt6Gui.lib  C:\Qt\6.8.3\msvc2022_64\lib\Qt6Core.lib  rust_target\release\plotview_core.lib  ws2_32.lib  userenv.lib  bcrypt.lib  ntdll.lib  synchronization.lib  d3d11.lib  dxgi.lib  dxguid.lib  d3d12.lib  mpr.lib  userenv.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
   OBJECT_DIR = CMakeFiles\plotview.dir
-  POST_BUILD = cd .
+  POST_BUILD = C:\Windows\system32\cmd.exe /C "cd /D "C:\Users\Nijat Dashdemirov\Desktop\plotview\plotview\build" && C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe --no-translations "C:/Users/Nijat Dashdemirov/Desktop/plotview/plotview/build/plotview.exe""
   PRE_LINK = cd .
   TARGET_COMPILE_PDB = CMakeFiles\plotview.dir\
   TARGET_FILE = plotview.exe

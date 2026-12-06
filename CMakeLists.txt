@@ -59,6 +59,18 @@ target_link_libraries(plotview PRIVATE
 # `WakeByAddressSingle` futex primitives required by Rust's `std` on Windows.
 if(WIN32)
     target_link_libraries(plotview PRIVATE ws2_32 userenv bcrypt ntdll synchronization)
+
+    # Automatically deploy Qt 6 runtime DLLs next to plotview.exe after building on Windows.
+    get_target_property(_qt_qmake Qt6::qmake IMPORTED_LOCATION)
+    if(_qt_qmake)
+        get_filename_component(_qt_bin_dir "${_qt_qmake}" DIRECTORY)
+        if(EXISTS "${_qt_bin_dir}/windeployqt.exe")
+            add_custom_command(TARGET plotview POST_BUILD
+                COMMAND "${_qt_bin_dir}/windeployqt.exe" --no-translations "$<TARGET_FILE:plotview>"
+                COMMENT "Deploying Qt6 runtime DLLs..."
+            )
+        endif()
+    endif()
 elseif(APPLE)
     target_link_libraries(plotview PRIVATE "-framework Security" "-framework Foundation")
 else()

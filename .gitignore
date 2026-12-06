@@ -1,0 +1,13 @@
+# Build directories and compiled binaries
+/build/
+/core/target/
+*.exe
+*.dll
+*.lib
+*.a
+*.obj
+*.pdb
+
+# Generated cutter stream outputs
+*_out.plt
+output.plt

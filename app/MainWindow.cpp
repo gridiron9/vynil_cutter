@@ -7,6 +7,7 @@
 
 #include "MainWindow.h"
 
+#include <QDir>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -182,6 +183,8 @@ bool MainWindow::loadPltFile(const QString& filePath) {
     }
 
     // 3. Hide any previous error banner and replace the active job via RAII.
+    const QFileInfo info(filePath);
+    m_loadedFileStem = info.completeBaseName();
     m_errorBanner->setVisible(false);
     m_job.reset(parsed.job);
     m_canvas->setJob(m_job.get());
@@ -192,7 +195,7 @@ bool MainWindow::loadPltFile(const QString& filePath) {
     const PlotBoundingBoxMm bb = plotview_job_bounding_box(m_job.get());
     m_jobInfoLabel->setText(
         QString("%1  |  Cuts: %2  |  Travels: %3  |  Size: %4 x %5 mm")
-            .arg(QFileInfo(filePath).fileName())
+            .arg(info.fileName())
             .arg(plotview_job_cut_path_count(m_job.get()))
             .arg(plotview_job_travel_count(m_job.get()))
             .arg(bb.width, 0, 'f', 1)
@@ -219,10 +222,13 @@ void MainWindow::onSendClicked() {
         return;
     }
 
+    // Default to `<stem>_out.plt` in the current working directory so source files in
+    // `samples/` are never accidentally overwritten during testing.
+    const QString suggestedName = QDir::current().filePath(m_loadedFileStem + "_out.plt");
     const QString outPath = QFileDialog::getSaveFileName(
         this,
         "Select Output File or Serial Device Path",
-        "output.plt",
+        suggestedName,
         "HPGL Files (*.plt);;All Files (*)"
     );
     if (outPath.isEmpty()) {

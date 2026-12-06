@@ -59,6 +59,7 @@ private:
     // RAII smart pointer wrapping Rust's heap-allocated `FfiPlotJob*` with `plotview_job_free`.
     using JobPtr = std::unique_ptr<FfiPlotJob, decltype(&plotview_job_free)>;
     JobPtr m_job{nullptr, &plotview_job_free};
+    QString m_loadedFileStem{"job"};
 
     QFrame* m_errorBanner = nullptr;
     QLabel* m_errorLabel = nullptr;

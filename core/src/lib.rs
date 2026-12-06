@@ -3,7 +3,7 @@
 //!
 //! # Architecture Overview
 //! - [`parser`]: Converts raw HPGL ASCII bytes (`IN;SP1;PU...;PD...;`) into structured
-//!   millimeter geometry (`PlotJob`).
+//!   millimeter geometry (`PlotJob`) with exact per-token byte error offsets.
 //! - [`sender`]: Normalizes a `PlotJob` into atomic single-point HPGL commands (`PUx,y;`,
 //!   `PDx,y;`) and packs them into `<= 256`-byte chunks ending cleanly on `;` command
 //!   boundaries, using plain named callback functions for progress and cancellation.
