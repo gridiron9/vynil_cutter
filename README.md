@@ -1,34 +1,71 @@
-# plotview — HPGL Vinyl Cutter Previewer & Chunked Stream Simulator
+# plotview
 
-Cross-platform desktop application combining a **Rust core engine** (`core/`) with a **Qt 6 / C++17 GUI** (`app/`) over a zero-copy C-ABI FFI bridge (`core/src/ffi.rs` + `core/include/plotview_ffi.h`).
+A desktop HPGL (`.plt`) viewer and chunked cutter-stream simulator built with a Rust core library (`plotview_core`) and a C++17 / Qt 6 frontend.
 
-## Features
+## Prerequisites
 
-- **HPGL Parser (`core/src/parser.rs`):** Converts `IN`, `SP`, `PU`, `PD`, `PA`, `PR`, `VS`, `PG`, `WU`, and `PW` commands from 40 units/mm into millimeter cut polylines, travel moves, and bounding boxes, reporting exact per-token byte offsets on syntax errors.
-- **Atomic Chunked Streamer (`core/src/sender.rs`):** Decomposes multi-coordinate strokes into atomic `PUx,y;` / `PDx,y;` commands packed into `<= 256`-byte packets ending strictly on `;` boundaries, with cooperative cancellation (`PU;` pen lift) and live progress callbacks.
-- **60+ FPS Light-Paper Vector Canvas (`app/PlotCanvas.cpp`):** Renders on a `#F8FAFC` paper surface with adaptive `1-2-5 x 10^n` mm grid lines, dynamic millimeter rulers (`#E2E8F0`), dashed amber travel moves, and an offscreen HiDPI `QPixmap` cache with instant affine pan/zoom transforms.
+- **Rust toolchain** (1.75+ with `cargo`)
+- **CMake** (3.20+) and **Ninja** (or Visual Studio / Make)
+- **C++17 compiler** matching your Qt kit ABI (MSVC on Windows, GCC/Clang on Linux/macOS)
+- **Qt 6** (`Core`, `Gui`, `Widgets`)
+- **Python 3** (optional, only needed to regenerate `samples/big.plt`)
 
-## Building & Running (Windows x64 Native Tools Command Prompt)
+## Build
+
+### Windows (x64 Native Tools Command Prompt for VS)
+
+Make sure your Qt kit path (`CMAKE_PREFIX_PATH`) matches your installed Qt version and MSVC architecture:
 
 ```bat
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:/Qt/6.8.3/msvc2022_64"
 cmake --build build
 ```
 
-*(On Windows, CMake automatically runs `windeployqt.exe` after linking `plotview.exe`.)*
+CMake automatically builds the Rust static library (`plotview_core.lib`), links the Qt executable (`build\plotview.exe`), and runs `windeployqt.exe` to copy the required Qt 6 runtime DLLs next to the binary.
 
-## Sample Files & Stress Generator
+### Linux / macOS
 
-Generate the 52,500-segment stress file (`samples/big.plt`):
-
-```bat
-python samples/generate_big.py
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
 
-Run any of the included test files:
+*(On macOS with Homebrew Qt, pass `-DCMAKE_PREFIX_PATH="$(brew --prefix qt)"`.)*
 
-- `build\plotview.exe samples\square.plt` — `100.0 x 100.0 mm` square (`1` cut path, `0` travel moves).
-- `build\plotview.exe samples	wo-shapes.plt` — Two multi-pen shapes (`2` cut paths, `7` segments, `3` travel moves, `115.0 x 50.0 mm`).
-- `build\plotview.exe samplesroken.plt` — Odd coordinate count syntax error with exact byte offset banner.
-- `build\plotview.exe samplesroken_cmd.plt` — Unknown HPGL command (`ZZ`) error banner.
-- `build\plotview.exe samplesig.plt` — 500 circles (`52,500` cut segments) for 60 FPS pan/zoom and chunked progress/cancel testing.
+## Run
+
+Launch the GUI directly or pass an initial `.plt` file on the command line:
+
+```bash
+# Windows
+build\plotview.exe samples\square.plt
+
+# Linux / macOS
+./build/plotview samples/square.plt
+```
+
+### Included Samples
+
+- `samples/square.plt` — 100 × 100 mm square (`1` cut path, `0` travel moves).
+- `samples/two-shapes.plt` — Two polygons connected by pen-up travel moves (`115 × 50 mm`).
+- `samples/broken.plt` — Malformed HPGL with an odd coordinate count (triggers the inline syntax error banner with byte offset).
+- `samples/broken_cmd.plt` — Unsupported HPGL mnemonic (`ZZ12;`) to test unknown-command error reporting.
+- `samples/big.plt` — Stress-test file (`500` circles × `105` segments = `52,500` cut segments). You can regenerate it deterministically with:
+  ```bash
+  python samples/generate_big.py
+  ```
+
+### Controls
+
+- **Open .plt:** Load any `.plt` file from disk.
+- **Fit View / Mouse Wheel / Left-Drag:** Zoom toward cursor, pan across the sheet, or reset the view to fit the artwork.
+- **Show Travel Moves:** Toggle dashed amber (`PU`) rapid-travel paths on or off.
+- **Send / Export Stream...:** Stream normalized HPGL commands in strict `<= 256`-byte chunks to an output file (defaults to `<name>_out.plt`) with live progress and mid-stream **Cancel** support.
+
+## Test
+
+Run the Rust unit and FFI integration tests (covering HPGL parsing, byte-offset error reporting, atomic `PU`/`PD` normalization, 256-byte chunk alignment, cancellation, and C-ABI memory cleanup):
+
+```bash
+cargo test --manifest-path core/Cargo.toml
+```
